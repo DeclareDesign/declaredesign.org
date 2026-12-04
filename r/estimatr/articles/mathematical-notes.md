@@ -574,7 +574,7 @@ check("lm_lin()",
       c(coef(lin)[["z"]], lin$std.error[["z"]]),
       c(coef(byhand)[["z"]], byhand$std.error[["z"]]))
 #>       gap holds
-#> 1 1.1e-16  TRUE
+#> 1 1.7e-16  TRUE
 ```
 
 ## `iv_robust`
@@ -1121,7 +1121,7 @@ with two-sided p-values from the same distribution.
 | lm_robust(clusters = ) | 2.5e-16 | TRUE |
 | lm_robust(se_type = ‘stata’) | 2.8e-16 | TRUE |
 | lm_robust(fixed_effects = ) | 6.9e-16 | TRUE |
-| lm_lin() | 1.1e-16 | TRUE |
+| lm_lin() | 1.7e-16 | TRUE |
 | iv_robust() | 1.3e-15 | TRUE |
 | lh_robust() | 0.0e+00 | TRUE |
 | difference_in_means() | 4.9e-16 | TRUE |
