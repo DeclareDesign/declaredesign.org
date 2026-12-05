@@ -22,7 +22,7 @@ install.packages("DesignLibrary")
   `object:` only if the R object is not named `design`.
 - Designs can then be called using `make_design` or inspected via a
   shiny app included in the package. The shiny app is also hosted at
-  [DesignLibrary](https://shiny.wzb.eu/DesignLibrary/)
+  [DesignLibrary](https://shiny2.wzb.eu/ipi/DesignLibrary/)
 
 ## Tiny API
 
