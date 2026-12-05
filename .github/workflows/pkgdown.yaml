@@ -29,8 +29,7 @@ jobs:
       # _pkgdown.yml, so a navbar change (the 2026-11-15 shared Software menu,
       # which dropped the dead DesignWizard link) reaches the site without
       # waiting for a release. Set it only where the tag and `main` configs
-      # differ in site chrome alone: estimatr's `main` config indexes 2.1.0
-      # functions the v2.0.1 tag lacks, so it keeps the tag's own config.
+      # differ in site chrome alone; estimatr builds with its tag's own config.
       # `branch:` is a release tag, not `main`, for every package whose `main`
       # can carry a development version. Each package sets pkgdown
       # `development: mode: auto`, so a `.9000` version builds only `docs/dev/`,
@@ -42,13 +41,9 @@ jobs:
           - {os: macOS-latest, r: 'release', package: 'declaredesign', branch: '2.0.0', site_config: 'main'}
           - {os: macOS-latest, r: 'release', package: 'fabricatr', branch: '2.0.0', site_config: 'main'}
           - {os: macOS-latest, r: 'release', package: 'randomizr', branch: '2.0.1', site_config: 'main'}
-          - {os: macOS-latest, r: 'release', package: 'estimatr', branch: 'v2.0.1'}
+          - {os: macOS-latest, r: 'release', package: 'estimatr', branch: 'v2.1.0'}
           - {os: macOS-latest, r: 'release', package: 'rdss', branch: 'main'}
-          # designlibrary builds from `main` (Version 2.0.0, so release mode)
-          # while 2.0.0 waits at CRAN. `main` is the former `RDrewrite`, renamed
-          # and made the default branch 2026-11-15; `master` is 0.1.10, which
-          # fails against DeclareDesign 2.0. Move to the `v2.0.0` tag on acceptance.
-          - {os: macOS-latest, r: 'release', package: 'designlibrary', branch: 'main'}
+          - {os: macOS-latest, r: 'release', package: 'designlibrary', branch: 'v2.0.0'}
           
     env:
       R_REMOTES_NO_ERRORS_FROM_WARNINGS: true
@@ -96,25 +91,6 @@ jobs:
 
       - name: Search for dependences in docs
         run: Rscript -e 'library(checkpoint); found_packages <- scan_project_files(".", scan_rnw_with_knitr = TRUE)$pkgs; if(length(found_packages[!found_packages%in% installed.packages()[, 1]]) > 0) install.packages(found_packages[!found_packages%in% installed.packages()[,1]], repos = "https://cran.r-project.org")'
-
-      # TEMPORARY, until estimatr 2.0.1 reaches CRAN. Every job but the
-      # estimatr one takes estimatr from CRAN, and CRAN's 2.0.0 stops
-      # iv_robust() on a first stage that does not identify every regressor.
-      # DesignLibrary's binary_iv.Rmd diagnoses a design whose instrument is
-      # structurally irrelevant, the sample 2x2 table comes out exactly
-      # balanced on about 1% of draws, DeclareDesign 1.1.1 aborts the whole
-      # diagnosis on an estimator error, and the designlibrary job has failed
-      # every scheduled run since 2026-09-21 with P(fail) = 0.222 over its 25
-      # sims. estimatr dev returns NA for the unidentified regressor instead.
-      # This runs before the step below, so the estimatr job still documents
-      # its own cloned branch: install_local() there passes upgrade = "never"
-      # and leaves this copy alone only when it is not the package being
-      # documented. Drop this step once CRAN serves 2.0.1.
-      - name: Install estimatr from main
-        run: |
-          if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes", repos = "https://cran.r-project.org")
-          remotes::install_github("DeclareDesign/estimatr@main", dependencies = TRUE, force = TRUE, upgrade = "never")
-        shell: Rscript {0}
 
       # The site documents the cloned branch, so install that branch rather than
       # building against the CRAN version the dependency step pulled in. Until
