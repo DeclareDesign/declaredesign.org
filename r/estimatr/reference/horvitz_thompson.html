@@ -13,7 +13,7 @@ permutation matrix."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">estimatr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,8 +31,18 @@ permutation matrix."></head><body>
     <li><a class="dropdown-item" href="../articles/performance.html">Performance</a></li>
     <li><a class="dropdown-item" href="../articles/estimatr-in-the-tidyverse.html">estimatr in the tidyverse</a></li>
     <li><a class="dropdown-item" href="../articles/regression-tables.html">Regression tables with estimatr</a></li>
+    <li><a class="dropdown-item" href="../articles/post-estimation-contract.html">The post-estimation contract</a></li>
   </ul></li>
-      </ul><ul class="navbar-nav"><li class="nav-item"><a class="external-link nav-link" href="https://declaredesign.org">declaredesign.org</a></li>
+      </ul><ul class="navbar-nav"><li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-software" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Software</button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-software"><li><a class="external-link dropdown-item" href="https://declaredesign.org/r/declaredesign/">DeclareDesign</a></li>
+    <li><a class="external-link dropdown-item" href="https://declaredesign.org/r/randomizr/">randomizr</a></li>
+    <li><a class="external-link dropdown-item" href="https://declaredesign.org/r/fabricatr/">fabricatr</a></li>
+    <li><a class="dropdown-item" href="https://declaredesign.org/r/estimatr/">estimatr</a></li>
+    <li><a class="external-link dropdown-item" href="https://declaredesign.org/r/rdss/">rdss</a></li>
+    <li><a class="external-link dropdown-item" href="https://declaredesign.org/r/designlibrary/">DesignLibrary</a></li>
+  </ul></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://declaredesign.org">declaredesign.org</a></li>
       </ul></div>
 
 
@@ -63,7 +73,8 @@ permutation matrix.</p>
 <span>  condition2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  se_type <span class="op">=</span> <span class="st">"youngs"</span>,</span>
 <span>  ci <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  alpha <span class="op">=</span> <span class="fl">0.05</span></span>
+<span>  alpha <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>  alternative <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"two.sided"</span>, <span class="st">"less"</span>, <span class="st">"greater"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -72,7 +83,9 @@ permutation matrix.</p>
 
 
 <dl><dt id="arg-formula">formula<a class="anchor" aria-label="anchor" href="#arg-formula"></a></dt>
-<dd><p>(required) A formula <code>Y ~ Z</code>, with one outcome.</p></dd>
+<dd><p>(required) A formula <code>Y ~ Z</code>, with one outcome and one
+right-hand-side variable, the treatment. Covariates are refused: the
+estimator does not adjust for them.</p></dd>
 
 
 <dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
@@ -123,12 +136,20 @@ condition by default).</p></dd>
 <dt id="arg-alpha">alpha<a class="anchor" aria-label="anchor" href="#arg-alpha"></a></dt>
 <dd><p>(optional) Significance level, 0.05 by default.</p></dd>
 
+
+<dt id="arg-alternative">alternative<a class="anchor" aria-label="anchor" href="#arg-alternative"></a></dt>
+<dd><p>(optional) The alternative hypothesis: <code>"two.sided"</code>
+(default), <code>"greater"</code> (the difference, <code>condition2</code> minus <code>condition1</code>, exceeds zero), or <code>"less"</code>. A one-sided
+test puts all of <code>alpha</code> in one tail, so its p-value is from that tail and
+its confidence interval is unbounded on the other side, as in
+<code><a href="https://rdrr.io/r/stats/t.test.html" class="external-link">stats::t.test()</a></code>. Decide the direction before seeing the data.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An object of class <code>"horvitz_thompson"</code> with fields
 <code>coefficients</code>, <code>std.error</code>, <code>statistic</code>,
-<code>p.value</code>, <code>conf.low</code>, <code>conf.high</code>, <code>df</code>,
+<code>p.value</code>, <code>conf.low</code>, <code>conf.high</code>, <code>df</code>, <code>alpha</code>, <code>alternative</code>,
 <code>nobs</code> (the number of units in the design, including any arms
 outside the contrast), <code>vcov</code>, <code>se_type</code>, <code>condition1</code>,
 <code>condition2</code>, <code>outcome</code>, and <code>term</code>.</p>
