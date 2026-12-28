@@ -6,7 +6,7 @@ write: [`coef()`](https://rdrr.io/r/stats/coef.html),
 [`confint()`](https://rdrr.io/r/stats/confint.html),
 [`anova()`](https://rdrr.io/r/stats/anova.html),
 [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html),
-[`sandwich::vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html),
+[`sandwich::vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html),
 and dozens more. Some of these have estimatr methods, some fall through
 to a method written for `lm`, and some have no business running on a fit
 that does not store residuals or a QR decomposition. The post-estimation
@@ -34,9 +34,9 @@ The test (`tests/testthat/test_contract.R`) runs each probe in a fresh R
 process holding estimatr and only the packages that probe needs, and
 runs the reference in a process that never loads estimatr. Isolation
 matters here: `clubSandwich` replaces estimatr’s
-[`bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html)
-and [`model.frame()`](https://rdrr.io/r/stats/model.frame.html) methods
-when it is loaded second, and `performance` registers a
+[`bread()`](https://rdrr.io/pkg/sandwich/man/bread.html) and
+[`model.frame()`](https://rdrr.io/r/stats/model.frame.html) methods when
+it is loaded second, and `performance` registers a
 [`logLik()`](https://rdrr.io/r/stats/logLik.html) method for
 `iv_robust`, so a probe run beside them measures them rather than
 estimatr.
@@ -218,12 +218,12 @@ cells that carry them:
 
 | message | cells | fits |
 |:---|:---|:---|
-| [`bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html) is not available | bread, sandwich | lm_mv, dim, ht |
+| [`bread()`](https://rdrr.io/pkg/sandwich/man/bread.html) is not available | bread, sandwich | lm_mv, dim, ht |
 | [`cooks.distance()`](https://rdrr.io/r/stats/influence.measures.html) is not available | cooks.distance | lm_plain, lm_wt0, lm_cl, lm_fe, lm_mv, lm_lin, iv_plain, iv_cl, lh |
 | [`deviance()`](https://rdrr.io/r/stats/deviance.html) is not available | deviance, sigma | lm_mv |
 | [`dfbeta()`](https://rdrr.io/r/stats/influence.measures.html) is not available | dfbeta | lm_plain, lm_wt0, lm_cl, lm_fe, lm_mv, lm_lin, iv_plain, iv_cl, lh |
 | [`dfbetas()`](https://rdrr.io/r/stats/influence.measures.html) is not available | dfbetas | lm_plain, lm_wt0, lm_cl, lm_fe, lm_mv, lm_lin, iv_plain, iv_cl, lh |
-| [`estfun()`](https://zeileis.codeberg.page/sandwich/reference/estfun.html) is not available | estfun, meat, vcovHC, vcovCL, vcovHAC, vcovOPG | lm_mv, dim, ht |
+| [`estfun()`](https://rdrr.io/pkg/sandwich/man/estfun.html) is not available | estfun, meat, vcovHC, vcovCL, vcovHAC, vcovOPG | lm_mv, dim, ht |
 | [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) is not available | fitted.values | ht |
 | [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html) is not available | hatvalues | lm_mv |
 | [`influence()`](https://rdrr.io/r/stats/lm.influence.html) is not available | influence | lm_plain, lm_wt0, lm_cl, lm_fe, lm_mv, lm_lin, iv_plain, iv_cl, lh |
@@ -240,7 +240,7 @@ cells that carry them:
 | the estimator has no residuals | df.residual | dim, ht |
 | the estimator has no residuals or fitted values | residuals, resid, fitted, fitted.values, deviance, sigma | dim, ht |
 | the estimator is not built from a design matrix | predict, variable.names, labels, hatvalues, cooks.distance, influence, dfbeta, dfbetas, rstandard, rstudent, estfun | dim, ht |
-| the estimator is not built from a design matrix, so there is no bread to pair with [`sandwich::meat()`](https://zeileis.codeberg.page/sandwich/reference/meat.html) | bread | dim, ht |
+| the estimator is not built from a design matrix, so there is no bread to pair with [`sandwich::meat()`](https://rdrr.io/pkg/sandwich/man/meat.html) | bread | dim, ht |
 | the rows used are not stored on the fit | model.frame, case.names | dim, ht |
 
 ## Decisions

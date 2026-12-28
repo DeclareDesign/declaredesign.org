@@ -82,7 +82,7 @@
 <p>A fitted <code>lm_robust</code> object is handed to many functions
 estimatr did not write: <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code>, <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code>,
 <code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code>, <code><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova()</a></code>, <code><a href="https://rdrr.io/r/stats/influence.measures.html" class="external-link">hatvalues()</a></code>,
-<code><a href="https://zeileis.codeberg.page/sandwich/reference/vcovHC.html" class="external-link">sandwich::vcovHC()</a></code>, and dozens more. Some of these have
+<code><a href="https://rdrr.io/pkg/sandwich/man/vcovHC.html" class="external-link">sandwich::vcovHC()</a></code>, and dozens more. Some of these have
 estimatr methods, some fall through to a method written for
 <code>lm</code>, and some have no business running on a fit that does
 not store residuals or a QR decomposition. The post-estimation contract
@@ -143,7 +143,7 @@ are known wrong, and 0 make no promise.</p>
 probe in a fresh R process holding estimatr and only the packages that
 probe needs, and runs the reference in a process that never loads
 estimatr. Isolation matters here: <code>clubSandwich</code> replaces
-estimatr’s <code><a href="https://zeileis.codeberg.page/sandwich/reference/bread.html" class="external-link">bread()</a></code> and <code><a href="https://rdrr.io/r/stats/model.frame.html" class="external-link">model.frame()</a></code> methods
+estimatr’s <code><a href="https://rdrr.io/pkg/sandwich/man/bread.html" class="external-link">bread()</a></code> and <code><a href="https://rdrr.io/r/stats/model.frame.html" class="external-link">model.frame()</a></code> methods
 when it is loaded second, and <code>performance</code> registers a
 <code><a href="https://rdrr.io/r/stats/logLik.html" class="external-link">logLik()</a></code> method for <code>iv_robust</code>, so a probe run
 beside them measures them rather than estimatr.</p>
@@ -1345,7 +1345,7 @@ cells that carry them:</p>
 <tbody>
 <tr class="odd">
 <td align="left">
-<code><a href="https://zeileis.codeberg.page/sandwich/reference/bread.html" class="external-link">bread()</a></code> is not available</td>
+<code><a href="https://rdrr.io/pkg/sandwich/man/bread.html" class="external-link">bread()</a></code> is not available</td>
 <td align="left">bread, sandwich</td>
 <td align="left">lm_mv, dim, ht</td>
 </tr>
@@ -1378,7 +1378,7 @@ iv_plain, iv_cl, lh</td>
 </tr>
 <tr class="even">
 <td align="left">
-<code><a href="https://zeileis.codeberg.page/sandwich/reference/estfun.html" class="external-link">estfun()</a></code> is not available</td>
+<code><a href="https://rdrr.io/pkg/sandwich/man/estfun.html" class="external-link">estfun()</a></code> is not available</td>
 <td align="left">estfun, meat, vcovHC, vcovCL, vcovHAC, vcovOPG</td>
 <td align="left">lm_mv, dim, ht</td>
 </tr>
@@ -1481,7 +1481,7 @@ estfun</td>
 </tr>
 <tr class="odd">
 <td align="left">the estimator is not built from a design matrix, so
-there is no bread to pair with <code><a href="https://zeileis.codeberg.page/sandwich/reference/meat.html" class="external-link">sandwich::meat()</a></code>
+there is no bread to pair with <code><a href="https://rdrr.io/pkg/sandwich/man/meat.html" class="external-link">sandwich::meat()</a></code>
 </td>
 <td align="left">bread</td>
 <td align="left">dim, ht</td>
