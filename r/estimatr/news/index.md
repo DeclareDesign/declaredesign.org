@@ -90,20 +90,21 @@ covariates as the call names them, followed by the centred covariate
 expressions of [`terms()`](https://rdrr.io/r/stats/terms.html); for both
 estimators its rows are the fit’s, so rows dropped for a missing
 cluster, weight, or fixed effect stay dropped.
-[`sandwich::bread()`](https://rdrr.io/pkg/sandwich/man/bread.html) fell
-through to sandwich’s default, `vcov(x) * nobs(x)`, which is the robust
-variance rather than the inverse Gram matrix: on `mpg ~ hp` it returned
-153.9 where [`lm()`](https://rdrr.io/r/stats/lm.html) gives 5.72, with
-no warning, so anything pairing it with
-[`sandwich::meat()`](https://rdrr.io/pkg/sandwich/man/meat.html) was
-wrong. It now matches
-[`sandwich::bread()`](https://rdrr.io/pkg/sandwich/man/bread.html) on
-the equivalent [`lm()`](https://rdrr.io/r/stats/lm.html) fit, weighted
-or not, and refuses fits with several outcomes. On a fit with
+[`sandwich::bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html)
+fell through to sandwich’s default, `vcov(x) * nobs(x)`, which is the
+robust variance rather than the inverse Gram matrix: on `mpg ~ hp` it
+returned 153.9 where [`lm()`](https://rdrr.io/r/stats/lm.html) gives
+5.72, with no warning, so anything pairing it with
+[`sandwich::meat()`](https://zeileis.codeberg.page/sandwich/reference/meat.html)
+was wrong. It now matches
+[`sandwich::bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html)
+on the equivalent [`lm()`](https://rdrr.io/r/stats/lm.html) fit,
+weighted or not, and refuses fits with several outcomes. On a fit with
 `fixed_effects` it is the bread of the absorbed design, X demeaned by
 the fixed effects, which by Frisch-Waugh-Lovell is the coefficients’
-block of [`bread()`](https://rdrr.io/pkg/sandwich/man/bread.html) on the
-[`lm()`](https://rdrr.io/r/stats/lm.html) fit with the factors as
+block of
+[`bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html)
+on the [`lm()`](https://rdrr.io/r/stats/lm.html) fit with the factors as
 dummies, one-way or several, weighted or not; an
 [`iv_robust()`](https://declaredesign.org/r/estimatr/reference/iv_robust.md)
 fit demeans the regressors and the instruments before the projection, as
@@ -118,19 +119,19 @@ and
 [`horvitz_thompson()`](https://declaredesign.org/r/estimatr/reference/horvitz_thompson.md)
 fits had the same fault, and since neither estimator is built from a
 design matrix there is no bread to return:
-[`bread()`](https://rdrr.io/pkg/sandwich/man/bread.html) on them now
-refuses, pointing to
+[`bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html)
+on them now refuses, pointing to
 [`lm_robust()`](https://declaredesign.org/r/estimatr/reference/lm_robust.md).
 [`model.frame()`](https://rdrr.io/r/stats/model.frame.html) on an
 [`iv_robust()`](https://declaredesign.org/r/estimatr/reference/iv_robust.md)
 fit re-evaluated the call without its clusters, so a row dropped for a
 missing cluster came back; it now has the fit’s rows. clubSandwich 0.7.0
 registers its own
-[`bread()`](https://rdrr.io/pkg/sandwich/man/bread.html) and
-[`model.frame()`](https://rdrr.io/r/stats/model.frame.html) methods for
-these classes, and when it is loaded after estimatr its methods are the
-ones that run. Its `vcovCR()` uses its own methods whichever loads last.
-On an
+[`bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html)
+and [`model.frame()`](https://rdrr.io/r/stats/model.frame.html) methods
+for these classes, and when it is loaded after estimatr its methods are
+the ones that run. Its `vcovCR()` uses its own methods whichever loads
+last. On an
 [`lm_lin()`](https://declaredesign.org/r/estimatr/reference/lm_lin.md)
 fit its [`model.frame()`](https://rdrr.io/r/stats/model.frame.html)
 holds the centred covariates under names that
@@ -140,9 +141,9 @@ clubSandwich loaded after estimatr,
 `model.matrix(terms(fit), model.frame(fit))` fail on an
 [`lm_lin()`](https://declaredesign.org/r/estimatr/reference/lm_lin.md)
 fit. The two agree wherever both run, but clubSandwich’s
-[`bread()`](https://rdrr.io/pkg/sandwich/man/bread.html) errors on any
-fit whose call holds the formula in a variable (“object of type ‘symbol’
-is not subsettable”) and on an
+[`bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html)
+errors on any fit whose call holds the formula in a variable (“object of
+type ‘symbol’ is not subsettable”) and on an
 [`iv_robust()`](https://declaredesign.org/r/estimatr/reference/iv_robust.md)
 fit with a collinear regressor, and returns a matrix for fits with
 several outcomes, which estimatr’s refuses. `emmeans()` on an
@@ -239,12 +240,12 @@ states the rule that places each generic. See
 
 #### sandwich’s estimators run on `lm_robust()`, `lm_lin()`, and `iv_robust()` fits
 
-[`sandwich::estfun()`](https://rdrr.io/pkg/sandwich/man/estfun.html) had
-no method, so
-[`vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html),
-[`vcovCL()`](https://rdrr.io/pkg/sandwich/man/vcovCL.html),
-[`sandwich()`](https://rdrr.io/pkg/sandwich/man/sandwich.html), and
-every other estimator built on it errored on every fit. It is now
+[`sandwich::estfun()`](https://zeileis.codeberg.page/sandwich/reference/estfun.html)
+had no method, so
+[`vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html),
+[`vcovCL()`](https://zeileis.codeberg.page/sandwich/reference/vcovCL.html),
+[`sandwich()`](https://zeileis.codeberg.page/sandwich/reference/sandwich.html),
+and every other estimator built on it errored on every fit. It is now
 `w * e * X`, sandwich’s `estfun.lm` for
 [`lm_robust()`](https://declaredesign.org/r/estimatr/reference/lm_robust.md)
 and
@@ -260,32 +261,36 @@ rows with positive weight, and ivreg’s stage-2 hat values for
 [`iv_robust()`](https://declaredesign.org/r/estimatr/reference/iv_robust.md)
 fit takes ivreg’s `component` argument, `"regressors"` (the default),
 `"projected"`, or `"instruments"`, and
-[`sandwich::vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html) on
-one uses the projected regressors as ivreg’s method does; without that,
-a binary exogenous regressor made every HC variance `NaN`. Each matches
-the same call on [`lm()`](https://rdrr.io/r/stats/lm.html) or
+[`sandwich::vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html)
+on one uses the projected regressors as ivreg’s method does; without
+that, a binary exogenous regressor made every HC variance `NaN`. Each
+matches the same call on [`lm()`](https://rdrr.io/r/stats/lm.html) or
 [`ivreg::ivreg()`](https://zeileis.github.io/ivreg/reference/ivreg.html)
 to rounding, weighted or not, with collinear columns and `subset`, and
 `vcovHC(fit, type = "HC2")` equals the fit’s own HC2 variance. With zero
-weights, [`estfun()`](https://rdrr.io/pkg/sandwich/man/estfun.html) has
-a row for each observation with positive weight, the ones
+weights,
+[`estfun()`](https://zeileis.codeberg.page/sandwich/reference/estfun.html)
+has a row for each observation with positive weight, the ones
 [`nobs()`](https://rdrr.io/r/stats/nobs.html),
-[`bread()`](https://rdrr.io/pkg/sandwich/man/bread.html), and
-[`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html) count,
-so [`meat()`](https://rdrr.io/pkg/sandwich/man/meat.html),
-[`sandwich()`](https://rdrr.io/pkg/sandwich/man/sandwich.html),
-[`vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html), and
-[`vcovHAC()`](https://rdrr.io/pkg/sandwich/man/vcovHAC.html) equal the
-same call on [`lm()`](https://rdrr.io/r/stats/lm.html) or
+[`bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html),
+and [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html)
+count, so
+[`meat()`](https://zeileis.codeberg.page/sandwich/reference/meat.html),
+[`sandwich()`](https://zeileis.codeberg.page/sandwich/reference/sandwich.html),
+[`vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html),
+and
+[`vcovHAC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHAC.html)
+equal the same call on [`lm()`](https://rdrr.io/r/stats/lm.html) or
 [`ivreg::ivreg()`](https://zeileis.github.io/ivreg/reference/ivreg.html)
 fitted to the positive-weight rows. sandwich’s own `estfun.lm` keeps the
 zero-weight rows, so on an [`lm()`](https://rdrr.io/r/stats/lm.html) fit
 with three of 60 weights at zero those variances are 5 to 17 percent off
-that answer. [`vcovCL()`](https://rdrr.io/pkg/sandwich/man/vcovCL.html)
+that answer.
+[`vcovCL()`](https://zeileis.codeberg.page/sandwich/reference/vcovCL.html)
 is not a generic and checks `cluster` against the rows of
-[`estfun()`](https://rdrr.io/pkg/sandwich/man/estfun.html), so on a fit
-with zero weights it stops with “number of observations in ‘cluster’ and
-‘estfun()’ do not match” unless `cluster` is given for the
+[`estfun()`](https://zeileis.codeberg.page/sandwich/reference/estfun.html),
+so on a fit with zero weights it stops with “number of observations in
+‘cluster’ and ‘estfun()’ do not match” unless `cluster` is given for the
 positive-weight rows only, as in `vcovCL(fit, cluster = d$g[d$w > 0])`.
 [`deviance()`](https://rdrr.io/r/stats/deviance.html),
 [`sigma()`](https://rdrr.io/r/stats/sigma.html), and
@@ -294,24 +299,26 @@ positive-weight rows only, as in `vcovCL(fit, cluster = d$g[d$w > 0])`.
 residual sum of squares, its square root over the residual degrees of
 freedom (absorbed fixed effects counted), and the row names of the rows
 fitted. On a fit with `fixed_effects`,
-[`estfun()`](https://rdrr.io/pkg/sandwich/man/estfun.html) is the scores
-of the absorbed design and
+[`estfun()`](https://zeileis.codeberg.page/sandwich/reference/estfun.html)
+is the scores of the absorbed design and
 [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html) adds
 the leverage of the absorbed factors to that design’s, so
 [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html),
-[`sandwich()`](https://rdrr.io/pkg/sandwich/man/sandwich.html), and
-[`vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html) of types HC0
-to HC3 equal the same call on the
+[`sandwich()`](https://zeileis.codeberg.page/sandwich/reference/sandwich.html),
+and
+[`vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html)
+of types HC0 to HC3 equal the same call on the
 [`lm()`](https://rdrr.io/r/stats/lm.html) fit with the factors as
 dummies, restricted to the coefficients;
-[`vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html) reads the
-absorbed design where sandwich’s
-[`meatHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html) asks
-[`model.matrix()`](https://rdrr.io/r/stats/model.matrix.html) for the
-design. [`vcovCL()`](https://rdrr.io/pkg/sandwich/man/vcovCL.html) of
-type HC0 or HC1 agrees too. Its HC2 and HC3 do not:
-[`meatCL()`](https://rdrr.io/pkg/sandwich/man/vcovCL.html) is not a
-generic and builds the clusters’ hat blocks from
+[`vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html)
+reads the absorbed design where sandwich’s
+[`meatHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html)
+asks [`model.matrix()`](https://rdrr.io/r/stats/model.matrix.html) for
+the design.
+[`vcovCL()`](https://zeileis.codeberg.page/sandwich/reference/vcovCL.html)
+of type HC0 or HC1 agrees too. Its HC2 and HC3 do not:
+[`meatCL()`](https://zeileis.codeberg.page/sandwich/reference/vcovCL.html)
+is not a generic and builds the clusters’ hat blocks from
 [`model.matrix()`](https://rdrr.io/r/stats/model.matrix.html), so use
 `lm_robust(se_type = "CR2")`. These methods refuse fits with several
 outcomes. On a
@@ -365,7 +372,7 @@ fit’s list elements; all eight now refuse, as they already did on a
 [`difference_in_means()`](https://declaredesign.org/r/estimatr/reference/difference_in_means.md)
 fit. On both, [`predict()`](https://rdrr.io/r/stats/predict.html),
 [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html),
-[`sandwich::estfun()`](https://rdrr.io/pkg/sandwich/man/estfun.html),
+[`sandwich::estfun()`](https://zeileis.codeberg.page/sandwich/reference/estfun.html),
 and the case-deletion diagnostics
 ([`influence()`](https://rdrr.io/r/stats/lm.influence.html),
 [`cooks.distance()`](https://rdrr.io/r/stats/influence.measures.html),
@@ -375,11 +382,12 @@ and the case-deletion diagnostics
 [`dfbetas()`](https://rdrr.io/r/stats/influence.measures.html)) had
 failed with “no applicable method” or “no terms component” and now
 refuse, so
-[`sandwich::meat()`](https://rdrr.io/pkg/sandwich/man/meat.html),
-[`vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html),
-[`vcovCL()`](https://rdrr.io/pkg/sandwich/man/vcovCL.html), and
-[`vcovHAC()`](https://rdrr.io/pkg/sandwich/man/vcovHAC.html) stop with
-estimatr’s message rather than sandwich’s.
+[`sandwich::meat()`](https://zeileis.codeberg.page/sandwich/reference/meat.html),
+[`vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html),
+[`vcovCL()`](https://zeileis.codeberg.page/sandwich/reference/vcovCL.html),
+and
+[`vcovHAC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHAC.html)
+stop with estimatr’s message rather than sandwich’s.
 
 #### `horvitz_thompson()` refuses covariates on the right-hand side
 
@@ -617,9 +625,11 @@ what is checked.
 [`labels()`](https://rdrr.io/r/base/labels.html),
 [`augment()`](https://generics.r-lib.org/reference/augment.html),
 [`update()`](https://rdrr.io/r/stats/update.html), and sandwich’s
-[`bread()`](https://rdrr.io/pkg/sandwich/man/bread.html),
-[`estfun()`](https://rdrr.io/pkg/sandwich/man/estfun.html), and
-[`vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html) on an
+[`bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html),
+[`estfun()`](https://zeileis.codeberg.page/sandwich/reference/estfun.html),
+and
+[`vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html)
+on an
 [`lh_robust()`](https://declaredesign.org/r/estimatr/reference/lh_robust.md)
 fit are the
 [`lm_robust()`](https://declaredesign.org/r/estimatr/reference/lm_robust.md)
@@ -653,11 +663,13 @@ An estimatr fit does not store its model frame.
 [`model.matrix()`](https://rdrr.io/r/stats/model.matrix.html),
 [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html),
 [`augment()`](https://generics.r-lib.org/reference/augment.html), and
-sandwich’s [`bread()`](https://rdrr.io/pkg/sandwich/man/bread.html),
-[`estfun()`](https://rdrr.io/pkg/sandwich/man/estfun.html), and
-[`vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html) rebuild it
-from the call, as `lm(model = FALSE)` does, so they read the data as it
-is when the method runs. If `d` was edited after
+sandwich’s
+[`bread()`](https://zeileis.codeberg.page/sandwich/reference/bread.html),
+[`estfun()`](https://zeileis.codeberg.page/sandwich/reference/estfun.html),
+and
+[`vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html)
+rebuild it from the call, as `lm(model = FALSE)` does, so they read the
+data as it is when the method runs. If `d` was edited after
 `lm_robust(y ~ x, data = d)`, the rebuilt design belonged to another
 model: with `d$x` multiplied by ten, `sandwich::vcovHC(fit)` returned a
 variance one hundred times too small without a word. Each rebuild is now
@@ -1101,7 +1113,7 @@ makes one coefficient non-estimable, and under sum coding the same data
 makes five, the intercept among them.
 
 The result is narrower than
-[`sandwich::vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html),
+[`sandwich::vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html),
 not wider. A single `NaN` in the meat propagates through
 `bread %*% meat %*% bread`, so `sandwich` returns `NaN` for every
 coefficient on the design above, where estimatr returns four finite
@@ -1368,8 +1380,8 @@ the R reference to machine precision and as different from Stata by a
 bounded amount. The same is done for weighted 2SLS root MSE. The
 `iv_robust` HC2 leverage convention is pinned the other way round:
 estimatr matches
-[`sandwich::vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html) on
-an
+[`sandwich::vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html)
+on an
 [`ivreg::ivreg()`](https://zeileis.github.io/ivreg/reference/ivreg.html)
 fit exactly, and differs from
 [`AER::ivreg()`](https://rdrr.io/pkg/AER/man/ivreg.html), whose
@@ -2345,7 +2357,7 @@ wherever `1 - h <= 0`, so both estimators drop those observations from
 the variance instead, and warns with a count of how many sat at or near
 leverage 1 and which `se_type` read it. The count is a tolerance,
 `h > 1 - sqrt(.Machine$double.eps)`, which is
-[`sandwich::vcovHC()`](https://rdrr.io/pkg/sandwich/man/vcovHC.html)’s
+[`sandwich::vcovHC()`](https://zeileis.codeberg.page/sandwich/reference/vcovHC.html)’s
 criterion on the same quantity, rather than a test on the sign of
 `1 - h`. The reason is that on an exactly saturated design the standard
 error is the same whichever side of 1 the rounding puts the hat value,
