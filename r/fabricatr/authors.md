@@ -24,14 +24,14 @@
 Source:
 [`DESCRIPTION`](https://github.com/DeclareDesign/fabricatr/blob/main/DESCRIPTION)
 
-Coppock A, Blair G, Cooper J, Humphreys M, Rudkin A, Fultz N (2026).
+Coppock A, Blair G, Cooper J, Humphreys M, Rudkin A, Fultz N (2027).
 *fabricatr: Tidyverse-First Data Fabrication*. R package version 2.0.0,
 <https://declaredesign.org/r/fabricatr/>.
 
     @Manual{,
       title = {fabricatr: Tidyverse-First Data Fabrication},
       author = {Alexander Coppock and Graeme Blair and Jasper Cooper and Macartan Humphreys and Aaron Rudkin and Neal Fultz},
-      year = {2026},
+      year = {2027},
       note = {R package version 2.0.0},
       url = {https://declaredesign.org/r/fabricatr/},
     }
